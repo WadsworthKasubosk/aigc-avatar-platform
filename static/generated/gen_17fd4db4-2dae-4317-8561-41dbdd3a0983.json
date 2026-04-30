@@ -1,0 +1,32 @@
+{
+  "overall": 31,
+  "grade": "D",
+  "summary": "清晰度待提升，对比度优秀，色彩表现待提升，曝光平衡待提升",
+  "metrics": [
+    {
+      "key": "clarity",
+      "label": "清晰度",
+      "score": 0
+    },
+    {
+      "key": "contrast",
+      "label": "对比度",
+      "score": 85
+    },
+    {
+      "key": "color",
+      "label": "色彩表现",
+      "score": 28
+    },
+    {
+      "key": "exposure",
+      "label": "曝光平衡",
+      "score": 19
+    }
+  ],
+  "size": {
+    "width": 1920,
+    "height": 1080
+  },
+  "image_name": "gen_17fd4db4-2dae-4317-8561-41dbdd3a0983.png"
+}

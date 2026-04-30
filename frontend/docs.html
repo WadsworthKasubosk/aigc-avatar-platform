@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>说明文档 - Avatar.AI</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='24' font-size='24'>A</text></svg>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-page="docs">
+    <nav>
+        <a href="index.html" class="logo" style="text-decoration: none;">Avatar.<span>AI</span></a>
+        <div class="nav-links">
+            <a href="index.html">首页</a>
+            <a href="create.html">创作中心</a>
+            <a href="gallery.html">艺术库</a>
+            <a href="docs.html">说明文档</a>
+        </div>
+        <div class="user-status">
+            <span style="color:var(--text-dim)">当前节点：</span>
+            <span style="color:var(--primary-light)">Stable Diffusion 2.5</span>
+        </div>
+    </nav>
+
+    <div class="docs-wrap card" style="max-width: 800px; margin: 2rem auto; padding: 2rem 2.5rem;">
+        <div class="card-title"><i class="fas fa-book"></i> 说明文档</div>
+        <div class="docs-content" style="color: var(--text-dim); line-height: 1.85; font-size: 0.95rem;">
+            <h3 style="color: var(--text-main); margin: 1.5rem 0 0.5rem;">一、使用流程</h3>
+            <p>1. 在「创作中心」上传一张参考照片（自拍或半身照效果更佳）。<br>
+            2. 选择艺术风格预设（默认 / 二次元 / 赛博朋克等），或保持「简易模式」无需安装扩展。<br>
+            3. 在详细提示词中补充发色、背景、服饰等描述。<br>
+            4. 点击「立即生成头像」，等待约 10–15 秒，生成结果将显示在右侧并可保存至本地。</p>
+            <h3 style="color: var(--text-main); margin: 1.5rem 0 0.5rem;">二、环境要求</h3>
+            <p>本平台需配合本机已运行的 <b>ComfyUI</b> 使用。请先将 ComfyUI 启动在 <code style="background: var(--bg-card); padding: 0.2rem 0.5rem; border-radius: 4px;">127.0.0.1:8000</code>，并在项目中的 <b>ComfyUI地址.txt</b> 填写 <code style="background: var(--bg-card); padding: 0.2rem 0.5rem; border-radius: 4px;">127.0.0.1:8000</code>。生成图片会同时保存到项目目录与 <code style="background: var(--bg-card); padding: 0.2rem 0.5rem; border-radius: 4px;">c:\ComfySave\output</code>。</p>
+            <h3 style="color: var(--text-main); margin: 1.5rem 0 0.5rem;">三、常见问题</h3>
+            <p><b>Q：页面显示「未连接」？</b><br>请先启动 ComfyUI，再启动本平台后端，并确保 ComfyUI 地址与端口正确。<br>
+            <b>Q：生成模式选 Canny 报错？</b><br>请使用「简易模式」，或为 ComfyUI 安装对应扩展后再选 Canny。<br>
+            <b>Q：生成后图片不显示？</b><br>请用浏览器打开终端里显示的后端地址（如 http://127.0.0.1:8188），并刷新页面重试。</p>
+        </div>
+    </div>
+
+    <script src="nav.js"></script>
+</body>
+</html>

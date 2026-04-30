@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>艺术库 - Avatar.AI</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='24' font-size='24'>A</text></svg>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-page="gallery">
+    <nav>
+        <a href="index.html" class="logo" style="text-decoration: none;">Avatar.<span>AI</span></a>
+        <div class="nav-links">
+            <a href="index.html">首页</a>
+            <a href="create.html">创作中心</a>
+            <a href="gallery.html">艺术库</a>
+            <a href="docs.html">说明文档</a>
+        </div>
+        <div class="user-status">
+            <span style="color:var(--text-dim)">当前节点：</span>
+            <span style="color:var(--primary-light)">Stable Diffusion 2.5</span>
+        </div>
+    </nav>
+
+    <div class="gallery-wrap" style="max-width: 1200px; margin: 2rem auto; padding: 0 1.5rem;">
+        <div class="card" style="padding: 1.5rem 2rem;">
+            <div class="card-title"><i class="fas fa-images"></i> 艺术库</div>
+            <p style="color: var(--text-dim); font-size: 0.9rem; margin-bottom: 1.5rem;">这里会展示系统已生成的头像作品，并自动附带 AI 评分结果。</p>
+            <div id="gallery-grid" class="gallery-grid">
+                <div class="gallery-empty" style="color: var(--text-dim); padding: 2rem;">加载中...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="nav.js"></script>
+    <script src="gallery.js"></script>
+</body>
+</html>

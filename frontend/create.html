@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>创作中心 - Avatar.AI</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='24' font-size='24'>A</text></svg>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-page="create">
+    <nav>
+        <a href="index.html" class="logo" style="text-decoration: none;">Avatar.<span>AI</span></a>
+        <div class="nav-links">
+            <a href="index.html">首页</a>
+            <a href="create.html">创作中心</a>
+            <a href="gallery.html">艺术库</a>
+            <a href="docs.html">说明文档</a>
+        </div>
+        <div class="user-status">
+            <span style="color:var(--text-dim)">当前节点：</span>
+            <span style="color:var(--primary-light)">Stable Diffusion 2.5</span>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <aside class="config-panel">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-cloud-upload-alt"></i> 参考图片上传</div>
+                <div class="upload-wrapper" id="drop-zone">
+                    <input type="file" id="file-input" hidden accept="image/*">
+                    <div class="upload-hint" id="upload-hint">
+                        <i class="fas fa-image"></i>
+                        <p>点击或拖拽上传参考图</p>
+                        <p style="font-size: 0.8rem; margin-top: 0.5rem;">支持 JPG、PNG，建议 5MB 以内</p>
+                    </div>
+                    <img id="image-preview" src="" class="hidden" alt="参考图预览">
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-title"><i class="fas fa-sliders-h"></i> 生成参数配置</div>
+                <div class="input-group">
+                    <label class="input-label">艺术风格预设</label>
+                    <div class="style-grid" id="style-presets">
+                        <div class="style-item active" data-prompt="high quality masterpiece, digital art, portrait">默认</div>
+                        <div class="style-item" data-prompt="anime style, makoto shinkai style, vibrant colors">二次元</div>
+                        <div class="style-item" data-prompt="cyberpunk aesthetic, neon lighting, robotic details">赛博朋克</div>
+                        <div class="style-item" data-prompt="watercolor painting, soft edges, artistic textures">水彩插画</div>
+                        <div class="style-item" data-prompt="3D render, pixar style, cute character, ray tracing">3D 萌系</div>
+                        <div class="style-item" data-prompt="oil painting, van gogh style, thick brushstrokes">油画风格</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">控制类型 (ControlNet)</label>
+                    <select id="control-type">
+                        <option value="simple" selected>简易模式（无需扩展，推荐）</option>
+                        <option value="canny">Canny（边缘约束）</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">详细提示词 (Prompt)</label>
+                    <textarea id="prompt-input" placeholder="输入更多细节，例如发色、背景、服饰、镜头语言等"></textarea>
+                </div>
+                <button class="btn btn-primary" id="generate-btn">
+                    <i class="fas fa-magic"></i> 立即生成头像
+                </button>
+            </div>
+        </aside>
+        <main class="display-panel">
+            <div class="card" style="flex-grow: 1; display: flex; flex-direction: column;">
+                <div class="card-title"><i class="fas fa-paint-brush"></i> 渲染输出 (Preview)</div>
+                <div class="result-display">
+                    <div id="result-empty" class="empty-placeholder">
+                        <i class="fas fa-wand-magic-sparkles"></i>
+                        <p>在左侧配置完成后点击生成按钮</p>
+                    </div>
+                    <div id="result-loading" class="loader-container hidden">
+                        <div class="spinner"></div>
+                        <p>正在注入 AI 灵感...</p>
+                        <p style="font-size:0.8rem; color:var(--text-dim); margin-top:0.5rem;">预计耗时 10-15 秒</p>
+                    </div>
+                    <img id="result-img" src="" class="hidden" alt="生成结果">
+                </div>
+                <div class="action-bar mt-1-5" style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                    <button class="btn btn-primary hidden" id="download-btn" style="background: rgba(99, 102, 241, 0.1); border: 1px solid var(--primary); color: var(--primary-light); box-shadow: none;">
+                        <i class="fas fa-download"></i> 保存到本地
+                    </button>
+                    <button class="btn btn-primary hidden" id="redo-btn">
+                        <i class="fas fa-redo"></i> 再次尝试
+                    </button>
+                </div>
+                <div id="score-panel" class="score-panel hidden">
+                    <div class="score-head">
+                        <div>
+                            <div class="score-title">AI 自动评分</div>
+                            <div id="score-summary" class="score-summary">生成成功后会显示综合评分与质量分析。</div>
+                        </div>
+                        <div class="score-badge-wrap">
+                            <span id="score-grade" class="score-grade">A</span>
+                            <span id="score-value" class="score-value">0</span>
+                        </div>
+                    </div>
+                    <div id="score-metrics" class="score-metrics"></div>
+                </div>
+            </div>
+            <div class="card" style="padding: 1rem 1.8rem;">
+                <div style="font-size: 0.85rem; color: var(--text-dim); line-height: 1.6;">
+                    <i class="fas fa-info-circle"></i> <b>提示：</b>本平台由 Stable Diffusion 2.5 提供核心算力支持。通过 ControlNet 技术，你可以更稳定地保留原图轮廓或姿态。生成完成后系统会自动根据清晰度、对比度、色彩表现和曝光平衡进行打分。
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="nav.js"></script>
+    <script src="create.js"></script>
+</body>
+</html>
